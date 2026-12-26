@@ -3,3 +3,4 @@ OLD.node_modules/
 *.log
 employee_loan_report*.pdf
 employee_loan_report*.xlsx
+logs/
