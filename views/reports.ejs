@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reports</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script> <!-- Plugin for labels -->
+
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+  <style>
+    canvas {
+      max-width: 100%;
+      height: 250px !important;
+    }
+  </style>
+</head>
+<body>
+    <%- include('header', {variant: ''}); %>
+  <div class="container mt-5">
+    <h2 class="mb-4 text-center">Employee Loan Reports</h2>
+
+    <div class="card mb-4 border-primary">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <h5 class="mb-1">Detailed Employee &amp; Loan Current State Report</h5>
+          <small class="text-muted">Includes remaining principal, remaining/paid interest, paid and skipped EMIs, additionally paid EMI amount, completion and smart status.</small>
+        </div>
+        <a href="/reports/employee-loans" class="btn btn-primary">Open Detailed Report</a>
+      </div>
+    </div>
+
+    <!-- Charts side by side -->
+    <div class="row">
+      <!-- Chart 1: Loan Coverage -->
+      <div class="col-md-6 mb-4">
+        <div class="card">
+          <div class="card-header">Employees With vs Without Loans</div>
+          <div class="card-body text-center">
+            <canvas id="loanCoverageChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 2: Loan Types -->
+      <div class="col-md-6 mb-4">
+        <div class="card">
+          <div class="card-header">Loan Distribution by Type</div>
+          <div class="card-body text-center">
+            <canvas id="loanTypeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Chart 1: With vs Without Loans
+    const loanCoverageCtx = document.getElementById('loanCoverageChart').getContext('2d');
+    new Chart(loanCoverageCtx, {
+      type: 'pie',
+      data: {
+        labels: ['With Loans', 'Without Loans'],
+        datasets: [{
+          data: [<%= withLoans %>, <%= withoutLoans %>],
+          backgroundColor: ['#007bff', '#ffc107']
+        }]
+      },
+      options: {
+        plugins: {
+          datalabels: {
+            color: 'black',
+            font: {
+              weight: 'bold'
+            },
+            formatter: (value) => value
+          }
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+
+    // Chart 2: Loan Type Distribution
+    const loanTypes = <%- JSON.stringify(loanTypeData.map(item => item.loan_type)) %>;
+    const loanCounts = <%- JSON.stringify(loanTypeData.map(item => item.loan_count)) %>;
+
+    // Generate random color for each loan type
+    const colors = loanTypes.map(() => {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgba(${r}, ${g}, ${b}, 0.7)`;
+    });
+
+    const loanTypeCtx = document.getElementById('loanTypeChart').getContext('2d');
+    new Chart(loanTypeCtx, {
+      type: 'bar',
+      data: {
+        labels: loanTypes,
+        datasets: [{
+          label: 'Number of Loans',
+          data: loanCounts,
+          backgroundColor: colors
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          datalabels: {
+            color: 'black',
+            anchor: 'end',
+            align: 'top',
+            font: {
+              weight: 'bold'
+            },
+            formatter: (value) => value
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      },
+      plugins: [ChartDataLabels]
+    });
+  </script>
+    <%- include('scripts'); %>
+
+</body>
+</html>

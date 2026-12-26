@@ -1,0 +1,321 @@
+:root {
+    color-scheme: light;
+    --app-bg: #f4f6f9;
+    --app-surface: #ffffff;
+    --app-surface-muted: #f1f3f5;
+    --app-text: #212529;
+    --app-muted: #5f6b7a;
+    --app-border: #d8dee6;
+    --app-nav: #1f4e79;
+    --app-nav-text: #ffffff;
+    --app-link: #007bff;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --app-bg: #111827;
+    --app-surface: #1f2937;
+    --app-surface-muted: #273449;
+    --app-text: #e5e7eb;
+    --app-muted: #aeb8c7;
+    --app-border: #4b5563;
+    --app-nav: #172033;
+    --app-nav-text: #f8fafc;
+    --app-link: #7dd3fc;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--app-bg) !important;
+    color: var(--app-text) !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.01em;
+}
+
+.container,
+.card,
+.modal-content,
+.dropdown-menu,
+.jumbotron {
+    color: var(--app-text);
+}
+
+.navbar-custom {
+    background: var(--app-nav) !important;
+    color: var(--app-nav-text);
+    min-height: 46px;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-custom .navbar-brand {
+    padding: 8px 12px;
+}
+
+.navbar-custom #navbarone {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-custom .navbar-nav {
+    align-items: center;
+}
+
+.navbar-custom .nav-link {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 8px 13px !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+body > .container,
+body > main,
+body > .container-fluid {
+    max-width: 1440px;
+}
+
+body > .container {
+    width: calc(100% - 48px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+body > .container.mt-0 {
+    margin-top: 0 !important;
+}
+
+body > .container + .container {
+    margin-bottom: 0;
+}
+
+body > .container + .container + .container,
+body > .container + .container + main,
+body > .container.mt-0 + .container.mt-0,
+body > .container.mt-0 + div.container {
+    margin-top: 12px !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--app-text);
+    font-weight: 600;
+}
+
+.card,
+.modal-content,
+.dropdown-menu,
+.form-control,
+.custom-select,
+.input-group-text,
+.list-group-item {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border) !important;
+}
+
+.form-control:focus,
+.custom-select:focus {
+    background-color: var(--app-surface) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-link) !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder {
+    color: var(--app-muted) !important;
+}
+
+.table {
+    margin-top: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.table-bordered,
+.table-bordered td,
+.table-bordered th {
+    border-color: var(--app-border) !important;
+}
+
+.table thead th,
+.thead-my {
+    height: 44px;
+    vertical-align: middle;
+    background: var(--app-surface-muted) !important;
+    color: var(--app-text) !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: 0.015em;
+}
+
+.table tbody td {
+    height: 46px;
+    vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(31, 78, 121, 0.035);
+}
+
+html[data-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(125, 211, 252, 0.055);
+}
+
+.table tbody tr:hover {
+    background: rgba(31, 78, 121, 0.09);
+}
+
+html[data-theme="dark"] .table tbody tr:hover {
+    background: rgba(125, 211, 252, 0.10);
+}
+
+.dataTables_wrapper,
+.dataTables_wrapper label,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    color: var(--app-text) !important;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background: var(--app-surface);
+    color: var(--app-text);
+    border: 1px solid var(--app-border);
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--app-text) !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--app-surface-muted) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border) !important;
+}
+
+hr {
+    border-color: var(--app-border);
+}
+
+.text-muted {
+    color: var(--app-muted) !important;
+}
+
+.btn {
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #1f4e79;
+    border-color: #1f4e79;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: #173e61;
+    border-color: #173e61;
+}
+
+.btn-secondary,
+.btn-light,
+.btn-outline-secondary,
+.btn-outline-light {
+    background-color: var(--app-surface-muted) !important;
+    color: var(--app-text) !important;
+    border-color: var(--app-border) !important;
+}
+
+pre,
+code {
+    color: var(--app-text);
+}
+
+.header-banner {
+    min-height: 112px;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+}
+
+.header-navigation,
+.page-content {
+    padding: 0 !important;
+}
+
+@media (max-width: 991.98px) {
+    body > .container {
+        width: calc(100% - 24px);
+    }
+
+    .navbar-custom #navbarone {
+        width: 100%;
+    }
+
+    .navbar-custom .navbar-nav {
+        width: 100%;
+    }
+
+    .navbar-custom .nav-link {
+        min-height: 40px;
+    }
+
+    .theme-toggle {
+        margin: 6px 8px 8px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body > .container {
+        width: calc(100% - 16px);
+    }
+
+    .table {
+        font-size: 13px;
+    }
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+    padding-right: 18px !important;
+}
+
+/* Unsorted columns do not show an arrow. */
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc_disabled,
+table.dataTable thead .sorting_desc_disabled {
+    background-image: none !important;
+}
+
+/* Show one direction arrow only for the currently sorted column. */
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc {
+    background-repeat: no-repeat !important;
+    background-position: right 7px center !important;
+}
+
+table.dataTable thead .sorting_asc {
+    background-image: url("https://cdn.datatables.net/1.11.5/images/sort_asc.png") !important;
+}
+
+table.dataTable thead .sorting_desc {
+    background-image: url("https://cdn.datatables.net/1.11.5/images/sort_desc.png") !important;
+}

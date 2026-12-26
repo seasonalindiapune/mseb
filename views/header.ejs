@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="/css/standard-theme.css">
+<script src="/js/theme.js"></script>
+<div class="container mt-0 header-banner" style="background-image: url('/images/bg_header.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center;"></div>
+<div class="container mt-0 header-navigation">
+  <nav class="navbar navbar-custom navbar-expand-lg" style="padding: 0">
+    <a class="navbar-brand" href="#">
+    <span id="datetime"  style="font-size: 16px;">Date time</span>
+    <%= typeof variant != 'undefined' ? variant : 'Tool' %></a>
+    <div class="navbar-header" id="navbarone" style="position: absolute; right: 0; background-size: cover; background-position: center;">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a class="nav-link" href="/home">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/employees">Employees</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/loans">Loans</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/reports">Reports</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/help">Help</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/emi_import">Bulk EMI</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="/employee_import">Bulk Employees</a>
+      </li>
+      <li class="nav-item d-flex align-items-center">
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch theme" aria-pressed="false">
+          <span aria-hidden="true">🌙</span><span class="theme-toggle-text">Dark</span>
+        </button>
+      </li>
+    </ul>
+    </div>
+  </nav>
+</div>
+
+
+

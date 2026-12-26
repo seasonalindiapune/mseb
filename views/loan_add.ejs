@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Loan</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <%- include('header', {variant: ''}); %>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 class="mb-0">&nbsp</h4>
+        <h4 align="center">Existing Loan Details </h4>
+        <h4 class="mb-0">&nbsp</h4>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h5 class="mb-0">&nbsp</h5>
+        <h5>Employee ID: <font color="blue"><%= cpf_number %></font> - Employee Name: <font color="blue"><%= name %></font></h5>
+        <h5 class="mb-0">&nbsp</h5>
+    </div>
+    <div class="container mt-0">
+        <table name="fixedtable" id="fixedtable" class="table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Loan Amount</th>
+                    <th>Loan Type</th>
+                    <th>Tenure</th>
+                    <th>Application Date</th>
+                    <th>End Date</th>
+                    <th>EMI Amount</th>
+                    <th>Remaining EMIs</th>
+                    <th>Remaining Loan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% loans.forEach(loan => { %>
+                    <tr>
+                        <td><%= loan.loan_amount %></td>
+                        <td><%= loan.loan_type %></td>
+                        <td><%= loan.tenure %></td>
+                        <td><%= loan.application_date %></td>
+                        <td><%= loan.end_date %></td>
+                        <td><%= loan.EMI_amount %></td>
+                        <td><%= loan.remaining_emis %></td>
+                        <td><%= loan.remaining_loan %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 class="mb-0">&nbsp</h4>
+            <h4 class="mt-3">Apply New Loan</h4>
+            <h4 class="mb-0">&nbsp</h4>
+        </div>
+
+        <form action="/loan_add/<%= cpf_number %>" method="POST" enctype="multipart/form-data">
+            <!-- Hidden values for file naming -->
+            <input type="hidden" name="cpf_number" value="<%= cpf_number %>">
+            <input type="hidden" name="employee_name" value="<%= name %>">
+
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="loan_amount">Loan Amount</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="loan_amount" name="loan_amount" step="1000" required onchange="calculateEMI()">
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="roi">Rate of Interest (%)</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="roi" name="roi" step="0.01" required onchange="calculateEMI()">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="loan_type">Loan Type</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="text" class="form-control" id="loan_type" name="loan_type" required >
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="tenure">Tenure (months)</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="tenure" name="tenure" required onchange="calculateEMI()">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="application_date">Application Date</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="date" class="form-control" id="application_date" name="application_date" required>
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="disburstment_date">Disbursement Date</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="date" class="form-control" id="disburstment_date" name="disburstment_date" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="end_date">End Date</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="date" class="form-control" id="end_date" name="end_date" required>
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="clossing_date">Closing Date</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="date" class="form-control" id="clossing_date" name="clossing_date">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="EMI_amount">EMI Amount</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="EMI_amount" name="EMI_amount" readonly="True">
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="total_emis">Total EMIs</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="total_emis" name="total_emis" readonly="True">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="remaining_emis">Remaining EMIs</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="remaining_emis" name="remaining_emis" readonly="True">
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="remaining_loan">Remaining Loan</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="remaining_loan" name="remaining_loan" step="0.01" readonly="True">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="remaining_principal">Remaining Principal</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="remaining_principal" name="remaining_principal" step="0.01" readonly="True">
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="interest_paid">Total Interest</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="number" class="form-control" id="interest_paid" name="interest_paid" step="0.01" readonly="True">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="cheque_number">Cheque Number</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="text" class="form-control" id="cheque_number" name="cheque_number" required>
+                </div>
+                <div class="form-group col-sm-2">
+                    <label for="cheque_photo">Cheque Photo</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="cheque_photo" name="cheque_photo">
+                    <!-- <small class="form-text text-muted">
+                        Saved in <code>./docs/</code> as <b>cpfNumber_YYYYMMDD_employeeName_Cheque.ext</b>
+                    </small> -->
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="stamp_paper">Stamp Paper (4 pages, PDF)</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="stamp_paper" name="stamp_paper" accept="application/pdf">
+                </div>
+
+                <div class="form-group col-sm-2">
+                    <label for="society_form">Society Form (8 pages, PDF)</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="society_form" name="society_form" accept="application/pdf">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="aadhar_copy">Aadhaar Copy</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="aadhar_copy" name="aadhar_copy" accept="image/*,application/pdf">
+                </div>
+
+                <div class="form-group col-sm-2">
+                    <label for="pan_copy">PAN Copy</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="pan_copy" name="pan_copy" accept="image/*,application/pdf">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="salary_slip">Salary Slip</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="salary_slip" name="salary_slip" accept="image/*,application/pdf">
+                </div>
+
+                <div class="form-group col-sm-2">
+                    <label for="post_dated_cheques">Post-Dated Cheques</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="post_dated_cheques" name="post_dated_cheques" accept="image/*,application/pdf">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group col-sm-2">
+                    <label for="no_dues_certificate">No Dues Certificate</label>
+                </div>
+                <div class="form-group col-sm-4">
+                    <input type="file" class="form-control-file" id="no_dues_certificate" name="no_dues_certificate" accept="image/*,application/pdf">
+                </div>
+            </div>
+
+
+            <div class="form-row">
+                <div class="col-sm-12 text-right">
+                    <button type="submit" class="btn btn-primary">Apply Loan</button>
+                    <a href="/employees" class="btn btn-secondary ml-2">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    <%- include('scripts'); %>
+
+    <script>
+    function calculateEMI() {
+        var loanAmount = parseFloat(document.getElementById('loan_amount').value) || 0;
+        var roi = parseFloat(document.getElementById('roi').value) || 0;
+        var tenure = parseInt(document.getElementById('tenure').value) || 0;
+
+        var monthlyInterestRate = roi / 12 / 100;
+        var emiAmount = 0;
+        var totalInterest = 0;
+        var total_loan = 0;
+        if (tenure > 0 && monthlyInterestRate > 0) {
+            emiAmount = (loanAmount * monthlyInterestRate * Math.pow(1 + monthlyInterestRate, tenure)) / 
+                        (Math.pow(1 + monthlyInterestRate, tenure) - 1);
+            total_loan = emiAmount * tenure;
+            totalInterest = total_loan - loanAmount;
+        } else if (tenure > 0) {
+            emiAmount = loanAmount / tenure;
+            total_loan = emiAmount * tenure;
+            totalInterest = total_loan - loanAmount;
+        }
+        if (tenure > 0 && loanAmount > 0) {
+            document.getElementById('EMI_amount').value = emiAmount.toFixed(2);
+            document.getElementById('total_emis').value = tenure;
+            document.getElementById('remaining_emis').value = tenure;
+            document.getElementById('interest_paid').value = totalInterest.toFixed(2);
+            document.getElementById('remaining_principal').value = loanAmount;
+            document.getElementById('remaining_loan').value = (emiAmount * tenure).toFixed(2);
+        }
+    }
+
+    document.getElementById('disburstment_date').addEventListener('change', updateEndDate);
+    document.getElementById('tenure').addEventListener('change', updateEndDate);
+
+    function updateEndDate() {
+        const disburstmentDate = document.getElementById('disburstment_date').value;
+        const tenure = document.getElementById('tenure').value;
+
+        if (disburstmentDate && tenure) {
+            const date = new Date(disburstmentDate);
+            const tenureMonths = parseInt(tenure, 10);
+            date.setMonth(date.getMonth() + tenureMonths);
+
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+
+            const endDate = `${year}-${month}-${day}`;
+            document.getElementById('end_date').value = endDate;
+            document.getElementById('clossing_date').value = endDate;
+        }
+    }
+    </script>
+</body>
+</html>

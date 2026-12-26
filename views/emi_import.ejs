@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk EMI Import</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    table#emi-preview-table,
+    table#emi-preview-table th,
+    table#emi-preview-table td {
+      border: 1.5px solid #4a4a4a !important;
+    }
+    table#emi-preview-table tr.emi-ready-row td,
+    table#emi-preview-table tr.emi-ready-row th {
+      background-color: #bfe8c7 !important;
+      color: #155724 !important;
+    }
+    table#emi-preview-table tr.emi-imported-row td,
+    table#emi-preview-table tr.emi-imported-row th {
+      background-color: #d7f0dc !important;
+      color: #155724 !important;
+    }
+    table#emi-preview-table tr.emi-missing-row td,
+    table#emi-preview-table tr.emi-missing-row th {
+      background-color: #f2b8bd !important;
+      color: #721c24 !important;
+    }
+    table#emi-preview-table tr.emi-skipped-row td,
+    table#emi-preview-table tr.emi-skipped-row th {
+      background-color: #f4cccc !important;
+      color: #721c24 !important;
+    }
+  </style>
+</head>
+<body>
+  <%- include('header', {variant: ''}); %>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Bulk EMI Import</h2>
+      <a href="/list_emi" class="btn btn-outline-secondary">EMI Transactions</a>
+    </div>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-danger"><% errors.forEach(error => { %><div><%= error %></div><% }) %></div>
+    <% } %>
+
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <% if (!importId) { %>
+      <div class="card">
+        <div class="card-body">
+          <form action="/emi_import/upload" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="import_file"><strong>Select EMI spreadsheet</strong></label>
+              <input class="form-control-file" type="file" id="import_file" name="import_file" accept=".xls,.xlsx,.tsv,.csv" required>
+              <small class="form-text text-muted">Supported: .xls, .xlsx, .tsv, .csv. The transaction date must be in the first row, first column.</small>
+            </div>
+            <button class="btn btn-primary" type="submit">Upload and Preview</button>
+          </form>
+        </div>
+      </div>
+    <% } else { %>
+      <% const readyCount = records.filter(record => record.importable).length; const skippedCount = records.length - readyCount; %>
+      <div class="alert alert-info">
+        <strong>Transaction date:</strong> <%= transactionDate %><br>
+        <strong>Ready to import:</strong> <%= readyCount %>&nbsp;&nbsp;
+        <strong class="text-danger">Will not be imported:</strong> <%= skippedCount %>
+      </div>
+      <div class="table-responsive">
+        <table id="emi-preview-table" class="table table-bordered">
+          <thead class="thead-light"><tr><th>#</th><th>Employee Name</th><th>CPF Number</th><th>Society Code</th><th>Amount</th><th>Import Status</th></tr></thead>
+          <tbody>
+            <% records.forEach((record, index) => { %>
+              <% let rowClass = ''; if (record.importable) rowClass = ' class="emi-ready-row"'; else if (record.skipReason === 'Employee not found') rowClass = ' class="emi-missing-row"'; else if (record.skipReason === 'Already imported for this date') rowClass = ' class="emi-imported-row"'; else rowClass = ' class="emi-skipped-row"'; %>
+              <tr<%- rowClass %>>
+                <td><%= index + 1 %></td>
+                <td><%= record.name %></td>
+                <td><%= record.cpfNumber %></td>
+                <td><%= record.societyCode %></td>
+                <td><%= record.amount.toFixed(2) %></td>
+                <td><strong><%= record.importable ? 'Ready to add' : record.skipReason %></strong></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <form action="/emi_import/confirm" method="POST">
+        <input type="hidden" name="import_id" value="<%= importId %>">
+        <button class="btn btn-success" type="submit" <%= readyCount === 0 ? 'disabled' : '' %>>Confirm and Import <%= readyCount %> Record<%= readyCount === 1 ? '' : 's' %></button>
+        <a href="/emi_import" class="btn btn-secondary">Cancel</a>
+      </form>
+    <% } %>
+  </div>
+  <%- include('scripts'); %>
+</body>
+</html>

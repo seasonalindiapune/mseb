@@ -1,0 +1,58 @@
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (window.jQuery && window.jQuery.fn && window.jQuery.fn.DataTable) {
+            document.querySelectorAll('table').forEach(function(table) {
+                if (window.jQuery.fn.DataTable.isDataTable(table)) return;
+
+                if (table.id === 'fixedtable') {
+                    window.jQuery(table).DataTable({
+                        paging: false,
+                        searching: false,
+                        ordering: false,
+                        info: false
+                    });
+                } else {
+                    window.jQuery(table).DataTable({
+                        paging: true,
+                        searching: true,
+                        ordering: true,
+                        info: false
+                    });
+                }
+            });
+        }
+
+        var path = window.location.pathname;
+        var navItems = document.querySelectorAll('.navbar-nav .nav-item');
+
+        navItems.forEach(function(item) {
+            var link = item.querySelector('.nav-link');
+            if (link && link.getAttribute('href') === path) {
+                item.classList.add('active');
+            }
+        });
+
+        function updateDateTime() {
+            var now = new Date();
+            var datePart = now.toLocaleDateString('en-GB', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }).replace(/,/g, '');
+
+            var timePart = now.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            }).toLowerCase();
+
+            var dateTimeString = datePart + ' | ' + timePart;
+            var datetimeElement = document.getElementById('datetime');
+            if (datetimeElement) datetimeElement.textContent = dateTimeString;
+        }
+
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    });
+</script>

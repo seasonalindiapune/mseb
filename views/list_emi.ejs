@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EMI List</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        .thead-my {
+            background-color: #bbbbbb;
+        }
+        th, td {
+            white-space: nowrap;
+        }
+        td.wrap-text {
+            white-space: normal; /* Allow wrapping */
+        }
+        .btn-action {
+            padding: 5px 10px;
+            margin: 2px;
+        }
+    </style>
+</head>
+<body>
+    <%- include('header', {variant: ''}); %>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">EMI Transactions List</h2>
+            <% if (loan_id) { %>
+                <a href="/add_emi/<%= loan_id %>" class="btn btn-primary">Add EMI</a>
+            <% } else { %>
+                <a href="/add_emi" class="btn btn-primary">Add EMI</a>
+            <% } %>
+        </div>
+        <table id="emiTable" class="table table-striped table-bordered">
+            <thead class="thead-my">
+                <tr>
+                    <th>Loan ID</th>
+                    <th>EMI Date</th>
+                    <th>EMI Amount</th>
+                    <th>Remaining Loan</th>
+                    <th>Remaining EMIs</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% emis.forEach(function(emi) { %>
+                    <tr>
+                        <td><%= emi.loan_id %></td>
+                        <td><%= emi.emi_date %></td>
+                        <td><%= emi.emi_amount %></td>
+                        <td><%= emi.remaining_loan %></td>
+                        <td><%= emi.remaining_emis %></td>
+                        <td>
+                            <a href="/modify_emi/<%= emi.emi_id %>" class="btn btn-info btn-action">Modify</a>
+                            <form action="/delete_emi" method="POST" style="display:inline;">
+                                <input type="hidden" name="emi_id" value="<%= emi.emi_id %>">
+                                <button type="submit" class="btn btn-danger btn-action">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+    <%- include('scripts'); %>
+</body>
+</html>

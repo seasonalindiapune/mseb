@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Add EMI Transaction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .btna {
+            background-color: Lightgrey;
+            border: none;
+            color: Black;
+            padding: 3px 10px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+        .btna:hover {
+            background-color: RoyalBlue;
+        }
+        .thead-my {
+            background-color: #bbbbbb;
+        }
+        th, td {
+            white-space: nowrap;
+        }
+        td.address-column {
+            white-space: normal;
+        }
+        .nav-item.active .nav-link {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <%- include('header', {variant: ''}); %>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 class="mb-0">&nbsp</h4>
+        <h4>Add EMI Transaction</h4>
+        <h4 class="mb-0">&nbsp</h4>
+    </div>
+    <div class="container mt-0">
+        <form action="/add_emi" method="POST">
+            <div class="form-group row">
+                <label for="loan_id" class="col-sm-2 col-form-label">Loan ID</label>
+                <div class="col-sm-10">
+                    <input type="number" class="form-control" id="loan_id" name="loan_id" value="<%= loan_id %>" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label for="emi_date" class="col-sm-2 col-form-label">EMI Date</label>
+                <div class="col-sm-10">
+                    <input type="date" class="form-control" id="emi_date" name="emi_date" required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-2 col-form-label">Payment Type</label>
+                <div class="col-sm-10">
+                    <select class="form-control" id="emi_type" name="emi_type" required>
+                        <option value="regular">Regular EMI</option>
+                        <option value="double">Double EMI in one payment</option>
+                        <option value="skip">Skip EMI for this month</option>
+                    </select>
+                </div>
+            </div>
+            <div class="alert alert-info" id="emiImpact" role="status"></div>
+            <div class="form-group row">
+                <div class="col-sm-12 text-right">
+                    <button type="submit" class="btn btn-primary">Add EMI</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var select = document.getElementById('emi_type');
+            var impact = document.getElementById('emiImpact');
+            if (!select || !impact) return;
+
+            function updateImpact() {
+                if (select.value === 'skip') {
+                    impact.textContent = 'Skipping this EMI will extend the loan tenure and remaining EMI count by one month.';
+                } else if (select.value === 'double') {
+                    impact.textContent = 'A double EMI payment will reduce the remaining EMI count by two and shorten the tenure.';
+                } else {
+                    impact.textContent = 'A regular EMI payment will reduce the remaining EMI count by one.';
+                }
+            }
+
+            select.addEventListener('change', updateImpact);
+            updateImpact();
+        });
+    </script>
+    <%- include('scripts'); %>
+</body>
+</html>

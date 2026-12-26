@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Documentation</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+    .nav-item.active .nav-link {
+      font-weight: bold;
+      color: #007bff; /* Bootstrap primary color */
+    }
+  </style>
+  </head>
+  <body>
+    <%- include('header', {variant: ''}); %>
+     <div class="container mt-0" style="width: auto; padding: 0">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 class="mb-0">&nbsp</h2>
+        <h4 class="mb-4">User Guide</h2>
+        <form action="/add_employee/" method="GET" style="display: inline;">
+          
+        </form>
+      </div>
+    </div>
+     <div class="container">
+    
+
+    <section id="dashboard">
+      <h5>Dashboard</h5>
+      <div class="content">
+        <p>The Dashboard page provides a summary of employees' share amounts and loan details. Here, you can view key metrics and overall statistics related to the employees' financial statuses.</p>
+      </div>
+    </section>
+
+    <section id="employee">
+      <h5>Employee</h5>
+      <div class="content">
+        <p>The Employee page displays a list of all employees. You have options to:</p>
+        <ul>
+          <li>Edit employee profile</li>
+          <li>Apply loan process</li>
+        </ul>
+        <p>Use the provided options to manage employee profiles and handle loan applications efficiently.</p>
+      </div>
+    </section>
+
+    <section id="loans">
+      <h5>Loans</h5>
+      <div class="content">
+        <p>The Loans page provides details about employees' loans, including:</p>
+        <ul>
+          <li>Current status of each loan</li>
+          <li>Detailed information related to each loan</li>
+        </ul>
+        <p>This section helps you track and manage the loans efficiently.</p>
+      </div>
+    </section>
+
+    <section id="reports">
+      <h5>Reports</h5>
+      <div class="content">
+        <p>The Reports page allows admins to generate detailed reports based on various filters. You can use these filters to customize the report as per your requirements and get insightful data.</p>
+        <p>Filter options might include:</p>
+        <ul>
+          <li>Date ranges</li>
+          <li>Employee IDs</li>
+          <li>Loan statuses</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="emi">
+      <h5>EMI Transactions</h5>
+      <div class="content">
+        <p>Open a loan from the Loans page to add a new EMI, view EMI history, modify a transaction, or delete one.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function scrollToSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      window.scrollTo({
+        top: section.offsetTop - 60, // Adjust to account for fixed nav
+        behavior: 'smooth'
+      });
+      highlightNavLink(sectionId);
+    }
+
+    function highlightNavLink(activeId) {
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href').substring(1) === activeId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Highlight the correct nav link on page load
+      const hash = window.location.hash.substring(1);
+      if (hash) {
+        highlightNavLink(hash);
+        scrollToSection(hash);
+      }
+    });
+  </script>
+    <%- include('scripts'); %>
+  </body>
+</html>
+
+
+
+

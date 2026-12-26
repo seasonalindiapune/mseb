@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Employee Import</title>
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    #employee-preview-table, #employee-preview-table th, #employee-preview-table td { border: 1.5px solid #4a4a4a !important; }
+    #employee-preview-table tr.employee-ready-row td { background-color: #bfe8c7 !important; color: #155724 !important; }
+    #employee-preview-table tr.employee-existing-row td { background-color: #f2b8bd !important; color: #721c24 !important; }
+  </style>
+</head>
+<body>
+  <%- include('header', {variant: ''}); %>
+  <div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="mb-0">Bulk Employee Import</h2>
+      <a href="/employee_import/template" class="btn btn-outline-primary">Download .XLS Template</a>
+    </div>
+
+    <% if (errors && errors.length) { %>
+      <div class="alert alert-danger"><% errors.forEach(error => { %><div><%= error %></div><% }) %></div>
+    <% } %>
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <% if (!importId) { %>
+      <div class="card">
+        <div class="card-body">
+          <form action="/employee_import/upload" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <label for="employee_file"><strong>Select Employee Spreadsheet</strong></label>
+              <input class="form-control-file" type="file" id="employee_file" name="employee_file" accept=".xls,.xlsx,.tsv,.csv" required>
+              <small class="form-text text-muted">Required columns: CPF Number and Employee Name.</small>
+            </div>
+            <button class="btn btn-primary" type="submit">Upload and Preview</button>
+          </form>
+        </div>
+      </div>
+    <% } else { %>
+      <% const readyCount = records.filter(record => record.addable).length; const skippedCount = records.length - readyCount; %>
+      <div class="alert alert-info">
+        <strong>Ready to add:</strong> <%= readyCount %>&nbsp;&nbsp;
+        <strong class="text-danger">Already present / skipped:</strong> <%= skippedCount %>
+      </div>
+      <div class="table-responsive">
+        <table id="employee-preview-table" class="table table-bordered">
+          <thead class="thead-light"><tr><th>#</th><th>CPF Number</th><th>Employee Name</th><th>Society Code</th><th>Share Amount</th><th>Phone</th><th>Email</th><th>Import Status</th></tr></thead>
+          <tbody>
+            <% records.forEach((record, index) => { %>
+              <tr class="<%= record.addable ? 'employee-ready-row' : 'employee-existing-row' %>">
+                <td><%= index + 1 %></td>
+                <td><%= record.cpfNumber %></td>
+                <td><%= record.name %></td>
+                <td><%= record.societyCode %></td>
+                <td><%= record.shareAmount.toFixed(2) %></td>
+                <td><%= record.phone %></td>
+                <td><%= record.emailId %></td>
+                <td><strong><%= record.status %></strong></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <form action="/employee_import/confirm" method="POST">
+        <input type="hidden" name="import_id" value="<%= importId %>">
+        <button class="btn btn-success" type="submit" <%= readyCount === 0 ? 'disabled' : '' %>>Confirm and Add <%= readyCount %> Employee<%= readyCount === 1 ? '' : 's' %></button>
+        <a href="/employee_import" class="btn btn-secondary">Cancel</a>
+      </form>
+    <% } %>
+  </div>
+  <%- include('scripts'); %>
+</body>
+</html>

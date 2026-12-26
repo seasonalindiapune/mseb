@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Delete EMI Transaction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .btna {
+            background-color: Lightgrey;
+            border: none;
+            color: Black;
+            padding: 3px 10px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+        .btna:hover {
+            background-color: RoyalBlue;
+        }
+        .thead-my {
+            background-color: #bbbbbb;
+        }
+        th, td {
+            white-space: nowrap;
+        }
+        td.address-column {
+            white-space: normal;
+        }
+        .nav-item.active .nav-link {
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+    <%- include('header', {variant: ''}); %>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h4 class="mb-0">&nbsp</h4>
+        <h4>Delete EMI Transaction</h4>
+        <h4 class="mb-0">&nbsp</h4>
+    </div>
+    <div class="container mt-0">
+        <form action="/delete_emi" method="POST">
+            <div class="form-group row">
+                <label for="emi_id" class="col-sm-2 col-form-label">EMI ID</label>
+                <div class="col-sm-10">
+                    <input type="number" class="form-control" id="emi_id" name="emi_id" value="<%= emi_id %>" readonly required>
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-sm-12 text-right">
+                    <button type="submit" class="btn btn-danger">Delete EMI</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <%- include('scripts'); %>
+</body>
+</html>

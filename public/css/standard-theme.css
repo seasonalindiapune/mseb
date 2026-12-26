@@ -1,0 +1,319 @@
+:root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --navbar: #ffffff;
+    --navbar-text: #334155;
+    --navbar-border: #e2e8f0;
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-alt: #334155;
+    --text: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border: #475569;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --navbar: #1e293b;
+    --navbar-text: #f8fafc;
+    --navbar-border: #475569;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+label,
+span,
+td,
+th,
+legend {
+    color: inherit;
+}
+
+body > .container {
+    width: calc(100% - 48px);
+    max-width: 1440px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.header-banner {
+    width: 100%;
+    aspect-ratio: 25 / 3;
+    min-height: 145px;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+}
+
+.header-navigation,
+.page-content {
+    padding: 0 !important;
+}
+
+.navbar-custom {
+    min-height: 48px;
+    background: var(--navbar) !important;
+    border: 1px solid var(--navbar-border);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 2px 8px rgb(15 23 42 / 10%);
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-brand #datetime,
+.navbar-custom .nav-link,
+.navbar-custom a {
+    color: var(--navbar-text) !important;
+}
+
+.navbar-custom .navbar-brand {
+    padding-left: 24px !important;
+}
+
+.navbar-custom .nav-link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 8px 14px !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link:focus {
+    background: var(--surface-alt);
+}
+
+.navbar-custom .nav-item.active .nav-link {
+    color: var(--primary) !important;
+    box-shadow: inset 0 -3px 0 var(--primary);
+}
+
+.theme-toggle {
+    min-width: 88px;
+    height: 34px;
+    margin: 7px 8px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface-alt);
+    color: var(--text) !important;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+    background: var(--border);
+    color: var(--text) !important;
+}
+
+.card,
+.modal-content,
+.dropdown-menu,
+.list-group-item,
+.input-group-text {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.form-control,
+.custom-select,
+textarea,
+input,
+select {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.form-control:focus,
+.custom-select:focus,
+textarea:focus,
+input:focus,
+select:focus {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 0.2rem rgb(37 99 235 / 20%) !important;
+}
+
+.form-control::placeholder,
+textarea::placeholder,
+input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.table,
+.table td,
+.table th,
+.table-striped tbody tr,
+.table-hover tbody tr {
+    background: var(--surface);
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: var(--surface-alt);
+}
+
+.table-hover tbody tr:hover,
+.table tbody tr:hover {
+    background: var(--surface-alt) !important;
+    color: var(--text) !important;
+}
+
+.table thead th,
+.thead-my {
+    height: 44px;
+    background: var(--surface-alt) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    font-size: 13px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.dataTables_wrapper,
+.dataTables_wrapper label,
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate,
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+    color: var(--text) !important;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+.dataTables_wrapper .paginate_button,
+.dataTables_wrapper .paginate_button.disabled,
+.dataTables_wrapper .paginate_button.disabled:hover {
+    color: var(--text) !important;
+}
+
+.dataTables_wrapper .paginate_button.current,
+.dataTables_wrapper .paginate_button.current:hover {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    border-color: var(--primary) !important;
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+}
+
+.btn-secondary,
+.btn-light,
+.btn-outline-secondary,
+.btn-outline-light {
+    background: var(--surface-alt) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.btn-danger {
+    color: #ffffff !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+hr {
+    border-color: var(--border);
+}
+
+pre,
+code {
+    background: var(--surface-alt);
+    color: var(--text);
+}
+
+/* DataTables: one direction icon on the currently sorted column only. */
+table.dataTable thead th,
+table.dataTable thead td {
+    padding-right: 18px !important;
+}
+
+table.dataTable thead .sorting,
+table.dataTable thead .sorting_asc_disabled,
+table.dataTable thead .sorting_desc_disabled {
+    background-image: none !important;
+}
+
+table.dataTable thead .sorting_asc,
+table.dataTable thead .sorting_desc {
+    background-repeat: no-repeat !important;
+    background-position: right 7px center !important;
+}
+
+table.dataTable thead .sorting_asc {
+    background-image: url("https://cdn.datatables.net/1.11.5/images/sort_asc.png") !important;
+}
+
+table.dataTable thead .sorting_desc {
+    background-image: url("https://cdn.datatables.net/1.11.5/images/sort_desc.png") !important;
+}
+
+@media (max-width: 991.98px) {
+    body > .container {
+        width: calc(100% - 24px);
+    }
+
+    .navbar-custom #navbarone,
+    .navbar-custom .navbar-nav {
+        width: 100%;
+    }
+
+    .navbar-custom .nav-link {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body > .container {
+        width: calc(100% - 16px);
+    }
+}
